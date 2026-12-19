@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ooran · Learning made fun and better (Sample A)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:400;font-display:swap;src:url(../../assets/fonts/baloo-2-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(../../assets/fonts/baloo-2-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(../../assets/fonts/baloo-2-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(../../assets/fonts/baloo-2-latin-800-normal.woff2) format("woff2")}
+:root{--bg:#0A1310;--bg2:#0F1C17;--ink:#F2EDE3;--soft:#B9C6BE;--mute:#7E8E85;--mint:#7CC8A1;--mint2:#B6E2C9;--ember:#FF7E50;--sun:#FFC94D;--sky:#8DB8F0;--line:rgba(242,237,227,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+/* progress */
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--mint),var(--sun),var(--ember));z-index:50}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(10,19,16,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:1.5rem;text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:11px}
+.links{display:flex;gap:28px;align-items:center}.links a{text-decoration:none;color:var(--soft);font-weight:600;font-size:1rem}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;border-radius:999px;padding:15px 26px;font-size:1.05rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--mint);color:#08130E!important;box-shadow:0 10px 40px -10px rgba(124,200,161,.7)}
+.btn-line{border:1px solid var(--line);color:var(--ink)!important;background:rgba(255,255,255,.03)}
+.btn-sm{padding:9px 18px;font-size:.95rem}
+.btn svg{width:20px;height:20px}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:120px 0 60px}
+.aurora{position:absolute;inset:-20%;filter:blur(80px);opacity:.55;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;animation:drift 18s ease-in-out infinite}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:5%;top:10%;background:#1F6B47}
+.aurora i:nth-child(2){width:34vw;height:34vw;right:8%;top:22%;background:#8A3A1C;animation-delay:-6s}
+.aurora i:nth-child(3){width:30vw;height:30vw;left:38%;bottom:4%;background:#6E5A16;animation-delay:-12s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6%,-8%) scale(1.1)}66%{transform:translate(-6%,6%) scale(.95)}}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:4px 4px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);pointer-events:none}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 16px 6px 6px;font-weight:600;font-size:.92rem;color:var(--soft)}
+.eyebrow b{background:var(--mint);color:#08130E;border-radius:999px;padding:1px 10px;font-size:.8rem}
+h1{font-weight:800;font-size:clamp(3rem,9vw,7.4rem);line-height:.98;letter-spacing:-.025em;margin:26px 0 22px}
+h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .grad{background:linear-gradient(100deg,var(--mint) 0%,var(--sun) 45%,var(--ember) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards,shine 6s linear infinite}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:-200% 0}}
+.sub{max-width:620px;margin:0 auto;color:var(--soft);font-size:1.3rem;opacity:0;animation:up 1s .7s forwards}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px;opacity:0;animation:up 1s .9s forwards}
+.scrollcue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollcue i{width:2px;height:40px;background:linear-gradient(var(--mint),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* statement */
+.statement{padding:140px 24px;max-width:1000px;margin:0 auto}
+.statement p{font-size:clamp(1.9rem,4.2vw,3.3rem);font-weight:700;line-height:1.2;letter-spacing:-.01em;margin:0}
+.statement .wd{color:rgba(242,237,227,.14);transition:color .3s}
+.statement .wd.on{color:var(--ink)}
+.statement .wd.hl.on{color:var(--sun)}
+/* sticky story */
+.story{position:relative}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.story-steps .st{min-height:100vh;display:flex;flex-direction:column;justify-content:center;opacity:.18;transition:opacity .5s}
+.story-steps .st.on{opacity:1}
+.st .num{font-weight:800;font-size:.85rem;letter-spacing:.2em;color:var(--c,var(--mint));margin-bottom:14px}
+.st h2{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1;letter-spacing:-.02em;margin:0 0 20px;font-weight:800}
+.st h2 em{font-style:normal;color:var(--c,var(--mint))}
+.st p{color:var(--soft);font-size:1.2rem;max-width:30ch;margin:0}
+.st .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.st .tags span{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.92rem;color:var(--soft)}
+.story-stage{position:sticky;top:0;height:100vh;display:grid;place-items:center}
+.halo{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,var(--halo,#1F6B47),transparent);transition:background .8s;opacity:.7}
+.device{position:relative;width:320px;aspect-ratio:780/1688;border-radius:46px;padding:10px;background:#050a08;box-shadow:0 0 0 1.5px #2a3a32,0 50px 120px -30px rgba(0,0,0,.9);transform:rotate(var(--rot,0deg));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.device .scr{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#F7F2E8}
+.device .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.06);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.device .scr img.on{opacity:1;transform:none}
+.badge{position:absolute;background:rgba(22,34,29,.86);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:10px 16px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -20px #000;opacity:0;transform:translateY(16px) scale(.95);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.badge small{display:block;color:var(--mute);font-weight:500;font-size:.8rem;line-height:1}
+.badge.on{opacity:1;transform:none}
+.badge .e{font-size:1.4rem}
+.b1{left:calc(50% - 260px);top:28%}.b2{right:calc(50% - 270px);top:58%}
+.mdev{display:none}
+@media(max-width:900px){
+  .story-grid{grid-template-columns:1fr}.story-stage{display:none}
+  .story-steps .st{min-height:auto;padding:70px 0;opacity:1}
+  .mdev{display:block;width:230px;margin:34px auto 0;aspect-ratio:780/1688;border-radius:34px;padding:8px;background:#050a08;box-shadow:0 0 0 1.5px #2a3a32,0 30px 80px -20px var(--c)}
+  .mdev img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:27px}
+}
+/* marquee */
+.marq{padding:30px 0;border-block:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.marq div{display:inline-flex;gap:48px;animation:mq 40s linear infinite;font-size:clamp(1.6rem,3vw,2.6rem);font-weight:800;color:rgba(242,237,227,.18)}
+.marq span:nth-child(4n+1){color:var(--mint)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* bento */
+section.b{padding:140px 0}
+.kicker{font-weight:800;font-size:.85rem;letter-spacing:.2em;color:var(--mint);text-transform:uppercase}
+.h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:14px 0 50px;max-width:16ch}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{grid-column:span 4;border-radius:28px;padding:30px;background:var(--bg2);border:1px solid var(--line);position:relative;overflow:hidden;min-height:250px;transition:transform .4s,border-color .4s}
+.card:hover{transform:translateY(-4px);border-color:rgba(124,200,161,.35)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(124,200,161,.12),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card.w8{grid-column:span 8}.card.w6{grid-column:span 6}
+.card h3{font-size:1.5rem;margin:0 0 8px;font-weight:700}
+.card p{color:var(--soft);margin:0;font-size:1.05rem;max-width:40ch}
+.card .ico{font-size:2rem;margin-bottom:16px}
+.card .peek{position:absolute;right:-20px;bottom:-140px;width:210px;border-radius:26px;transform:rotate(-8deg);box-shadow:0 30px 60px -20px #000;transition:transform .6s}
+.card:hover .peek{transform:rotate(-4deg) translateY(-20px)}
+@media(max-width:900px){.card,.card.w8,.card.w6{grid-column:span 12}}
+/* oori */
+.oori{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center;padding:60px;border-radius:36px;background:linear-gradient(135deg,#1F4A37,#123326);position:relative;overflow:hidden}
+.oori img{width:180px;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(-3deg)}}
+.oori h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 12px;line-height:1.05}
+.oori p{color:#C9DCCF;font-size:1.15rem;margin:0}
+.bubble{display:inline-block;margin-top:20px;background:rgba(255,255,255,.1);padding:10px 18px;border-radius:18px 18px 18px 4px;font-weight:600}
+@media(max-width:700px){.oori{grid-template-columns:1fr;padding:36px}.oori img{width:120px}}
+/* final */
+.final{text-align:center;padding:160px 0 120px;position:relative}
+.final h2{font-size:clamp(2.6rem,7vw,5.6rem);font-weight:800;line-height:1;letter-spacing:-.025em;margin:0 0 20px}
+.final p{color:var(--soft);font-size:1.2rem;margin:0 auto 34px;max-width:46ch}
+.final .note{margin-top:18px;color:var(--mute);font-size:.92rem}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--soft);text-decoration:none;margin-left:22px}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,h1 .w,.sub,.ctas{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="prog"></div>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#"><img src="../../assets/img/icon.png" alt="">Ooran</a>
+  <div class="links"><a href="#story">How it works</a><a href="#more">Features</a><a href="../../privacy/">Privacy</a><a class="btn btn-main btn-sm" href="#download">Download</a></div>
+</div></nav>
+
+<header class="hero">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <span class="eyebrow"><b>New</b> Now on Android</span>
+    <h1><span class="w" style="animation-delay:.05s">Learning</span> <span class="w" style="animation-delay:.15s">made</span><br><span class="w grad" style="animation-delay:.3s">fun</span> <span class="w" style="animation-delay:.4s">and</span> <span class="w grad" style="animation-delay:.5s">better.</span></h1>
+    <p class="sub">Pick anything you're curious about. Ooran turns it into a bite-sized video course, then games and duels make it stick.</p>
+    <div class="ctas">
+      <a class="btn btn-main" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.23a11.4 11.4 0 00-9.82 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>Download for Android</a>
+      <a class="btn btn-line" href="#story">See how it works</a>
+    </div>
+  </div>
+  <div class="scrollcue">Scroll<i></i></div>
+</header>
+
+<section class="wrap statement" id="statement">
+  <p>Textbooks are long. Lectures are boring. Ooran turns <span class="hl">anything you want to know</span> into short videos, quick checks and games you'll actually look forward to.</p>
+</section>
+
+<section class="story wrap" id="story">
+  <div class="story-grid">
+    <div class="story-steps">
+      <div class="st" data-i="0" data-halo="#1F6B47" data-rot="-3deg" style="--c:var(--mint)">
+        <div class="num">01 · CREATE</div>
+        <h2>Make a course on <em>anything.</em></h2>
+        <p>Type a topic, or drop in your notes, a PDF or a photo. In seconds you have your own course.</p>
+        <div class="tags"><span>Black holes</span><span>Roman Empire</span><span>Compound interest</span></div>
+        <div class="mdev"><img src="../../assets/img/s-learn.webp" alt="" loading="lazy"></div>
+      </div>
+      <div class="st" data-i="1" data-halo="#2B5F8F" data-rot="3deg" style="--c:var(--sky)">
+        <div class="num">02 · WATCH</div>
+        <h2>Learn in <em>short videos.</em></h2>
+        <p>Animated, narrated lessons a few minutes long. Oori checks in halfway so nothing slips past.</p>
+        <div class="tags"><span>Narrated</span><span>Predict first</span><span>Explain it another way</span></div>
+        <div class="mdev"><img src="../../assets/img/s-video.webp" alt="" loading="lazy"></div>
+      </div>
+      <div class="st" data-i="2" data-halo="#7A5A10" data-rot="-3deg" style="--c:var(--sun)">
+        <div class="num">03 · PLAY</div>
+        <h2>Practise with <em>games.</em></h2>
+        <p>Term match, speed quiz, mental math, sudoku and a daily puzzle, all built from what you just learned.</p>
+        <div class="tags"><span>Levels</span><span>Daily puzzle</span><span>Weekly leagues</span></div>
+        <div class="mdev"><img src="../../assets/img/s-match.webp" alt="" loading="lazy"></div>
+      </div>
+      <div class="st" data-i="3" data-halo="#8A3A1C" data-rot="3deg" style="--c:var(--ember)">
+        <div class="num">04 · DUEL</div>
+        <h2>Duel your <em>friends.</em></h2>
+        <p>Seven rounds, seven games, live. Send a link on WhatsApp and see who really knows their stuff.</p>
+        <div class="tags"><span>Live</span><span>Fair play</span><span>Rankings</span></div>
+        <div class="mdev"><img src="../../assets/img/s-duel.webp" alt="" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="story-stage">
+      <div class="halo"></div>
+      <div class="device"><div class="scr">
+        <img class="on" src="../../assets/img/s-learn.webp" alt="Create a course screen">
+        <img src="../../assets/img/s-video.webp" alt="Short video lesson">
+        <img src="../../assets/img/s-match.webp" alt="Term match game">
+        <img src="../../assets/img/s-duel.webp" alt="Live duel lobby">
+      </div></div>
+      <div class="badge b1" data-for="0"><span class="e">✨</span><span>Course ready<small>5 short videos</small></span></div>
+      <div class="badge b2" data-for="1"><span class="e">🎯</span><span>Got it!<small>+15 XP</small></span></div>
+      <div class="badge b1" data-for="2"><span class="e">⚡</span><span>Level up<small>Medium unlocked</small></span></div>
+      <div class="badge b2" data-for="3"><span class="e">🏆</span><span>You won<small>4 rounds to 3</small></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq"><div>
+  <span>Physics</span><span>History</span><span>Money</span><span>Biology</span><span>Space</span><span>Economics</span><span>Chemistry</span><span>Geography</span>
+  <span>Physics</span><span>History</span><span>Money</span><span>Biology</span><span>Space</span><span>Economics</span><span>Chemistry</span><span>Geography</span>
+</div></div>
+
+<section class="b wrap" id="more">
+  <div class="kicker rv">And so much more</div>
+  <h2 class="h2 rv d1">Everything you need to actually remember it.</h2>
+  <div class="grid">
+    <div class="card w8 rv"><div class="ico">📝</div><h3>Crack my questions</h3><p>Upload a question bank and your book. Ooran finds every question and helps you write answers the way exams want them.</p><img class="peek" src="../../assets/img/s-home.webp" alt=""></div>
+    <div class="card rv d1"><div class="ico">📸</div><h3>Snap a doubt</h3><p>Photo a tricky problem, get a clear step-by-step answer.</p></div>
+    <div class="card rv"><div class="ico">🔥</div><h3>Streaks</h3><p>Daily goals and gentle reminders keep you coming back.</p></div>
+    <div class="card rv d1"><div class="ico">🏅</div><h3>Leagues</h3><p>Climb the weekly league with XP from every lesson.</p></div>
+    <div class="card rv d2"><div class="ico">👥</div><h3>Study groups</h3><p>Learn with friends and cheer each other on.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="oori rv">
+    <img src="../../assets/img/mark.png" alt="Oori">
+    <div><div class="kicker" style="color:var(--mint2)">Meet Oori</div><h2>Your study buddy who never gets tired of questions.</h2><p>Oori explains simply, cheers your wins and nudges you when your streak needs saving.</p><span class="bubble">8 XP to go. You're closer than you think!</span></div>
+  </div>
+</section>
+
+<section class="final wrap" id="download">
+  <h2 class="rv">Start learning<br>the fun way.</h2>
+  <p class="rv d1">Free to start. No ads. Works great on any Android phone.</p>
+  <a class="btn btn-main rv d2" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Android</a>
+  <div class="note rv d3">Android 8 or newer · Allow "install unknown apps" when asked</div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Ooran</span><span><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a><a href="mailto:atrighosh158@gmail.com">Contact</a></span></div></footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+// statement words
+const sp = document.querySelector('.statement p');
+sp.innerHTML = sp.innerHTML.replace(/<span class="hl">(.*?)<\/span>/, (m, t) => t.split(' ').map(w => '§' + w).join(' '))
+  .split(' ').map(w => w.startsWith('§') ? `<span class="wd hl">${w.slice(1)}</span>` : `<span class="wd">${w}</span>`).join(' ');
+const words = [...sp.querySelectorAll('.wd')];
+// story
+const steps = [...document.querySelectorAll('.st')], imgs = [...document.querySelectorAll('.scr img')], badges = [...document.querySelectorAll('.badge')];
+const halo = document.querySelector('.halo'), device = document.querySelector('.device');
+let cur = -1;
+function setStep(i) {
+  if (i === cur) return; cur = i;
+  steps.forEach((s, k) => s.classList.toggle('on', k === i));
+  imgs.forEach((m, k) => m.classList.toggle('on', k === i));
+  badges.forEach(b => b.classList.toggle('on', +b.dataset.for === i));
+  halo.style.setProperty('--halo', steps[i].dataset.halo);
+  device.style.setProperty('--rot', steps[i].dataset.rot);
+}
+const nav = document.getElementById('nav'), prog = document.querySelector('.prog');
+function onScroll() {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.setProperty('--p', (y / h).toFixed(4));
+  nav.classList.toggle('solid', y > 20);
+  const r = sp.getBoundingClientRect();
+  const t = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .4)));
+  const n = reduce ? words.length : Math.round(t * words.length);
+  words.forEach((w, k) => w.classList.toggle('on', k < n));
+  let best = 0;
+  steps.forEach((s, k) => { const b = s.getBoundingClientRect(); if (b.top < innerHeight * .55) best = k; });
+  setStep(best);
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+// card glow
+document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
+</script>
+</body>
+</html>

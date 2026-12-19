@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ooran · Learning made fun and better (Sample B)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:400;font-display:swap;src:url(../../assets/fonts/baloo-2-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(../../assets/fonts/baloo-2-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(../../assets/fonts/baloo-2-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(../../assets/fonts/baloo-2-latin-800-normal.woff2) format("woff2")}
+:root{--cream:#F7F2E8;--paper:#FFFCF6;--ink:#16241D;--soft:#46544B;--mute:#66716A;--line:#E4DACA;--green:#2D6A4F;--deep:#1B4332;--mint:#DDEBE1;--ember:#D9502A;--peach:#FFE4D8;--sun:#F2B72F;--butter:#FDF0CC;--sky:#3F7CC9;--ice:#E4EEF8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Baloo 2",system-ui,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width:min(1100px,calc(100% - 28px));background:rgba(255,252,246,.85);backdrop-filter:blur(14px);border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 18px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:1.4rem;text-decoration:none;color:var(--ink)}
+.brand img{width:34px;height:34px;border-radius:10px}
+.links{display:flex;gap:22px;align-items:center}.links a{text-decoration:none;color:var(--soft);font-weight:700;font-size:1rem}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 26px;font-size:1.08rem;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s;color:var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn-g{background:var(--green);color:#fff!important}.btn-y{background:var(--sun)}.btn-w{background:var(--paper)}
+.btn-sm{padding:8px 18px;font-size:.95rem;box-shadow:3px 3px 0 var(--ink)}
+.btn svg{width:20px;height:20px}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:140px 0 80px;overflow:hidden}
+.stk{position:absolute;font-size:3rem;will-change:transform;filter:drop-shadow(3px 3px 0 rgba(22,36,29,.25))}
+.shape{position:absolute;border:2.5px solid var(--ink);will-change:transform}
+.s1{width:90px;height:90px;border-radius:26px;background:var(--sun);left:7%;top:22%;rotate:-14deg}
+.s2{width:70px;height:70px;border-radius:50%;background:var(--ember);right:9%;top:18%}
+.s3{width:110px;height:56px;border-radius:999px;background:var(--sky);left:12%;bottom:16%;rotate:12deg}
+.s4{width:80px;height:80px;background:var(--mint);right:13%;bottom:20%;clip-path:polygon(50% 0,100% 100%,0 100%);border:0}
+h1{font-weight:800;font-size:clamp(3.2rem,9.5vw,8rem);line-height:.95;letter-spacing:-.03em;margin:0 0 26px;position:relative}
+h1 .l{display:inline-block;animation:pop .7s cubic-bezier(.3,1.6,.5,1) backwards}
+h1 .fun{color:var(--ember);position:relative;display:inline-block}
+h1 .fun svg{position:absolute;left:-4%;bottom:-.12em;width:108%;height:.4em;overflow:visible}
+h1 .fun path{stroke:var(--sun);stroke-width:10;fill:none;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1s 1s cubic-bezier(.6,0,.2,1) forwards}
+h1 .better{background:var(--green);color:#fff;padding:0 .2em;border-radius:.2em;display:inline-block;rotate:-2deg}
+@keyframes pop{from{opacity:0;transform:translateY(60px) scale(.6) rotate(-10deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sub{font-size:1.35rem;color:var(--soft);max-width:600px;margin:0 auto 34px;animation:fade 1s .9s backwards}
+.ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fade 1s 1.1s backwards}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}}
+/* try box */
+.try{padding:60px 0 120px;text-align:center}
+.try h2,.sec h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+.try p.l{color:var(--soft);font-size:1.2rem;margin:0 0 36px}
+.box{max-width:720px;margin:0 auto;background:var(--paper);border:2.5px solid var(--ink);border-radius:30px;box-shadow:8px 8px 0 var(--ink);padding:16px;display:flex;gap:12px;align-items:center}
+.box .q{flex:1;text-align:left;font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:700;padding:10px 14px;min-height:1.6em;white-space:nowrap;overflow:hidden}
+.box .q::after{content:"";display:inline-block;width:3px;height:1.1em;background:var(--ember);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.box .go{flex:none}
+.out{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px;min-height:96px}
+.chip{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:10px 16px;font-weight:700;display:flex;gap:10px;align-items:center;opacity:0;transform:translateY(20px) scale(.9);transition:all .5s cubic-bezier(.3,1.6,.5,1)}
+.chip.in{opacity:1;transform:none}
+.chip i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:.9rem}
+@media(max-width:600px){.box{flex-direction:column}.box .go{width:100%;justify-content:center}}
+/* horizontal */
+.hz{position:relative;height:400vh}
+.hz-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.hz-track{display:flex;height:100%;width:400vw;will-change:transform}
+.panel{width:100vw;height:100%;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding:90px max(24px,calc((100vw - 1200px)/2)) 40px;position:relative;overflow:hidden}
+.panel .big{position:absolute;font-size:30vw;font-weight:800;line-height:1;opacity:.08;right:-2vw;bottom:-6vw;pointer-events:none}
+.panel .lbl{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:3px 14px;font-weight:800;font-size:.9rem;letter-spacing:.1em;margin-bottom:18px}
+.panel h3{font-size:clamp(2.6rem,6vw,5.2rem);line-height:.95;letter-spacing:-.025em;margin:0 0 20px;font-weight:800}
+.panel p{font-size:1.25rem;max-width:30ch;margin:0;opacity:.85}
+.p1{background:var(--deep);color:#F7F2E8}.p2{background:var(--sky);color:#fff}.p3{background:var(--sun);color:var(--ink)}.p4{background:var(--ember);color:#fff}
+.ph{justify-self:center;width:300px;aspect-ratio:780/1688;border-radius:44px;padding:10px;background:var(--ink);border:2.5px solid var(--ink);box-shadow:14px 14px 0 rgba(0,0,0,.25);rotate:4deg}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:35px;background:var(--cream)}
+.p2 .ph,.p4 .ph{rotate:-4deg}
+.dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.dots i{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.45);border:2px solid var(--ink);transition:width .3s,background .3s}
+.dots i.on{width:34px;background:#fff}
+@media(max-width:860px){.panel{grid-template-columns:1fr;text-align:center;padding-top:100px;gap:20px;align-content:center}.panel p{margin:0 auto}.ph{width:190px;border-radius:30px;padding:7px}.ph img{border-radius:24px}}
+/* games strip */
+.sec{padding:130px 0}
+.sec .l{color:var(--soft);font-size:1.2rem;margin:0 0 40px}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.g{border:2.5px solid var(--ink);border-radius:26px;padding:24px;box-shadow:6px 6px 0 var(--ink);transition:transform .2s,box-shadow .2s;background:var(--paper)}
+.g:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:9px 9px 0 var(--ink)}
+.g .e{font-size:2.2rem}.g h4{margin:10px 0 4px;font-size:1.3rem}.g p{margin:0;color:var(--soft);font-size:1rem}
+.g:nth-child(1){background:var(--peach)}.g:nth-child(2){background:var(--ice)}.g:nth-child(3){background:var(--butter)}.g:nth-child(4){background:var(--mint)}
+@media(max-width:900px){.games{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.games{grid-template-columns:1fr}}
+/* oori */
+.mascot{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--paper);border:2.5px solid var(--ink);border-radius:36px;box-shadow:8px 8px 0 var(--ink);padding:44px}
+.mascot img{width:170px;animation:wob 3s ease-in-out infinite}
+@keyframes wob{0%,100%{rotate:-4deg}50%{rotate:4deg;translate:0 -10px}}
+.mascot h3{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.05;margin:0 0 10px}
+.mascot p{color:var(--soft);margin:0;font-size:1.15rem}
+.say{display:inline-block;margin-top:16px;background:var(--mint);border:2px solid var(--ink);border-radius:18px 18px 18px 4px;padding:8px 16px;font-weight:700}
+@media(max-width:700px){.mascot{grid-template-columns:1fr;text-align:center}.mascot img{margin:0 auto;width:120px}}
+/* final */
+.final{margin:40px auto 0;text-align:center;background:var(--green);color:#fff;border-radius:44px;padding:110px 24px;position:relative;overflow:hidden;border:2.5px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.final h2{font-size:clamp(2.6rem,7vw,5.4rem);line-height:.95;margin:0 0 18px;font-weight:800}
+.final p{opacity:.85;font-size:1.2rem;margin:0 0 34px}
+.final .note{margin-top:18px;font-size:.92rem;opacity:.7}
+.conf{position:absolute;width:14px;height:14px;border-radius:3px;animation:fall linear infinite;top:-20px}
+@keyframes fall{to{transform:translateY(700px) rotate(540deg)}}
+footer{padding:50px 0;color:var(--mute);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a{color:var(--soft);text-decoration:none;margin-left:20px;font-weight:600}
+.rv{opacity:0;transform:translateY(40px) scale(.97);transition:all .8s cubic-bezier(.3,1.4,.5,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 .fun path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="#"><img src="../../assets/img/icon.png" alt="">Ooran</a><div class="links"><a href="#try">Try it</a><a href="#how">How it works</a><a href="#games">Games</a><a class="btn btn-y btn-sm" href="#download">Download</a></div></nav>
+
+<header class="hero">
+  <div class="shape s1" data-speed="-.25"></div><div class="shape s2" data-speed=".35"></div><div class="shape s3" data-speed="-.4"></div><div class="shape s4" data-speed=".2"></div>
+  <span class="stk" style="left:22%;top:14%" data-speed=".5">📚</span>
+  <span class="stk" style="right:24%;top:72%" data-speed="-.3">🧠</span>
+  <span class="stk" style="left:5%;top:58%" data-speed=".3">⚡</span>
+  <span class="stk" style="right:5%;top:44%" data-speed="-.5">🏆</span>
+  <div class="wrap" style="position:relative">
+    <h1><span class="l" style="animation-delay:.05s">Learning</span> <span class="l" style="animation-delay:.15s">made</span><br><span class="l fun" style="animation-delay:.3s">fun<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C 50 2, 100 2, 197 12"/></svg></span> <span class="l" style="animation-delay:.42s">&amp;</span> <span class="l better" style="animation-delay:.55s">better.</span></h1>
+    <p class="sub">Any topic becomes a short video course, with games, duels and a little green buddy cheering you on.</p>
+    <div class="ctas"><a class="btn btn-g" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.23a11.4 11.4 0 00-9.82 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>Get it on Android</a><a class="btn btn-w" href="#try">Try a topic ↓</a></div>
+  </div>
+</header>
+
+<section class="try wrap" id="try">
+  <h2 class="rv">What do you want to learn today?</h2>
+  <p class="l rv">Type anything. Seriously, anything.</p>
+  <div class="box rv"><div class="q" id="q"></div><a class="btn btn-g go" href="#how">Make my course ✨</a></div>
+  <div class="out" id="out"></div>
+</section>
+
+<section class="hz" id="how">
+  <div class="hz-pin">
+    <div class="hz-track" id="track">
+      <div class="panel p1"><div><span class="lbl">STEP 1 · CREATE</span><h3>Make a course on anything.</h3><p>A topic, your notes, a PDF, even a photo of the board. Ooran builds the course for you.</p></div><div class="ph"><img src="../../assets/img/s-learn.webp" alt="Create a course"></div><span class="big">01</span></div>
+      <div class="panel p2"><div><span class="lbl">STEP 2 · WATCH</span><h3>Learn in short videos.</h3><p>Animated, narrated and a few minutes each. Perfect for a bus ride.</p></div><div class="ph"><img src="../../assets/img/s-video.webp" alt="Video lesson" loading="lazy"></div><span class="big">02</span></div>
+      <div class="panel p3"><div><span class="lbl">STEP 3 · PLAY</span><h3>Play games that teach.</h3><p>Every game pulls questions from what you just learned, so practice never feels like homework.</p></div><div class="ph"><img src="../../assets/img/s-match.webp" alt="Term match" loading="lazy"></div><span class="big">03</span></div>
+      <div class="panel p4"><div><span class="lbl">STEP 4 · DUEL</span><h3>Duel your friends.</h3><p>Seven rounds, live. Winner gets bragging rights (and XP).</p></div><div class="ph"><img src="../../assets/img/s-duel.webp" alt="Duel" loading="lazy"></div><span class="big">04</span></div>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="games">
+  <h2 class="rv">Practice that feels like play.</h2>
+  <p class="l rv">Short, snappy games. New levels as you improve. A fresh puzzle every day.</p>
+  <div class="games">
+    <div class="g rv"><div class="e">⚡</div><h4>Speed Quiz</h4><p>Race the clock and the bots.</p></div>
+    <div class="g rv"><div class="e">🔗</div><h4>Term Match</h4><p>Pair words with meanings fast.</p></div>
+    <div class="g rv"><div class="e">🧮</div><h4>Mental Math</h4><p>Sharpen your number sense.</p></div>
+    <div class="g rv"><div class="e">🧩</div><h4>Daily Puzzle</h4><p>One puzzle, everyone, every day.</p></div>
+  </div>
+</section>
+
+<section class="wrap"><div class="mascot rv"><img src="../../assets/img/mark.png" alt="Oori"><div><h3>Say hi to Oori 👋</h3><p>Your study buddy. Explains things simply, checks in when it's tricky, and does a little dance when you win.</p><span class="say">"Your streak is on fire! 🔥"</span></div></div></section>
+
+<section class="wrap" id="download"><div class="final rv" id="final">
+  <h2>Ready to have fun learning?</h2>
+  <p>Free to start. No ads. Made for Android.</p>
+  <a class="btn btn-y" href="#download"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Android</a>
+  <div class="note">Android 8 or newer · Allow "install unknown apps" when asked</div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Ooran · Made with 💚</span><span><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a><a href="mailto:atrighosh158@gmail.com">Contact</a></span></div></footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.08 + 's'; io.observe(el); });
+// typing demo
+const topics = [
+  ['How black holes work', ['🌌 What is a black hole?', '🌀 The event horizon', '⏳ Time slows down', '💥 How they form']],
+  ['Why the Roman Empire fell', ['🏛️ Rome at its peak', '💰 Money troubles', '⚔️ Enemies at the gates', '📜 The final days']],
+  ['How compound interest works', ['🌱 Interest on interest', '📈 The snowball effect', '⏰ Why starting early wins', '🧮 The rule of 72']],
+];
+const q = document.getElementById('q'), out = document.getElementById('out');
+const colors = ['#2D6A4F', '#3F7CC9', '#D9502A', '#B58410'];
+let ti = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function loop() {
+  while (true) {
+    const [t, ch] = topics[ti++ % topics.length];
+    out.innerHTML = '';
+    for (let i = 0; i <= t.length; i++) { q.textContent = t.slice(0, i); await sleep(reduce ? 0 : 55); }
+    await sleep(400);
+    ch.forEach((c, k) => { const d = document.createElement('div'); d.className = 'chip'; d.innerHTML = `<i style="background:${colors[k]}">${k + 1}</i>${c}`; out.appendChild(d); setTimeout(() => d.classList.add('in'), 150 * k + 50); });
+    await sleep(3200);
+    for (let i = t.length; i >= 0; i--) { q.textContent = t.slice(0, i); await sleep(reduce ? 0 : 22); }
+  }
+}
+loop();
+// parallax + horizontal
+const par = [...document.querySelectorAll('[data-speed]')];
+const hz = document.querySelector('.hz'), track = document.getElementById('track'), dots = [...document.querySelectorAll('.dots i')];
+function onScroll() {
+  const y = scrollY;
+  if (!reduce) par.forEach(el => el.style.transform = `translateY(${y * el.dataset.speed}px)`);
+  const r = hz.getBoundingClientRect(), total = hz.offsetHeight - innerHeight;
+  const p = Math.min(1, Math.max(0, -r.top / total));
+  track.style.transform = `translateX(${-p * 300}vw)`;
+  const idx = Math.min(3, Math.round(p * 3));
+  dots.forEach((d, k) => d.classList.toggle('on', k === idx));
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+// confetti
+const fin = document.getElementById('final');
+['#F2B72F', '#FFE4D8', '#DDEBE1', '#3F7CC9', '#FFFFFF'].forEach((c, k) => { for (let i = 0; i < 4; i++) { const s = document.createElement('i'); s.className = 'conf'; s.style.cssText = `background:${c};left:${Math.random() * 100}%;animation-duration:${4 + Math.random() * 4}s;animation-delay:${-Math.random() * 8}s;opacity:.7`; fin.prepend(s); } });
+</script>
+</body>
+</html>
