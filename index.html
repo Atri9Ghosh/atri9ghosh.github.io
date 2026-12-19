@@ -337,14 +337,14 @@ footer a{color:var(--soft);text-decoration:none;margin-left:22px}footer a:hover{
   <h2><span class="mask"><span>Start learning</span></span><span class="mask"><span class="grad-t">the fun way.</span></span></h2>
   <p class="rv">Free to start. No ads. Works great on any Android phone.</p>
   <a class="btn btn-main mag rv dl" href="#download" id="dlMain"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download for Android</span></a>
-  <div class="note rv" id="dlNote">Android 8 or newer · Allow "install unknown apps" when asked</div>
+  <div class="note rv" id="dlNote">Version 1.0.0 · 60 MB · Android 8 or newer<br>After downloading, open the file and allow "Install unknown apps" when your phone asks.</div>
 </section>
 
 <footer><div class="wrap"><a class="brand" href="#" style="margin:0;color:var(--ink)"><img src="assets/img/icon.png" alt="" style="width:30px;height:30px;border-radius:9px">Ooran</a><span>© 2026 Ooran<a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="mailto:atrighosh158@gmail.com">Contact</a></span></div></footer>
 
 <script>
 // Set this to the APK link when the build is ready. Empty = download not open yet.
-const APK_URL = "";
+const APK_URL = "download/ooran.apk";
 document.querySelectorAll('.dl').forEach(a => {
   if (APK_URL) { a.href = APK_URL; a.setAttribute('download', 'ooran.apk'); }
   else if (a.id !== 'dlMain') a.href = '#download';
