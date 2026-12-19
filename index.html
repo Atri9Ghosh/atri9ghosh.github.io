@@ -62,8 +62,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .btn-sm{padding:10px 20px;font-size:.95rem}
 
 /* hero */
-.hero{position:relative;height:180vh}
-.hero-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.hero{position:relative;height:100vh;min-height:560px}
+.hero-pin{position:relative;height:100%;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
 .aurora{position:absolute;inset:-20%;filter:blur(90px);opacity:.6;pointer-events:none}
 .aurora i{position:absolute;border-radius:50%;animation:drift 20s ease-in-out infinite}
 .aurora i:nth-child(1){width:46vw;height:46vw;left:5%;top:5%;background:#1F6B47}
@@ -72,12 +72,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(7%,-9%) scale(1.12)}66%{transform:translate(-6%,7%) scale(.94)}}
 #stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .gridbg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 20%,transparent 75%);opacity:.5;pointer-events:none}
-.hero-txt{position:relative;text-align:center;z-index:3;will-change:transform;margin-top:max(110px,16vh);transform-origin:50% 0}
+.hero-txt{position:relative;text-align:center;z-index:3;will-change:transform;margin-top:clamp(92px,13vh,150px);transform-origin:50% 0}
 .eyebrow{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 16px 6px 6px;font-weight:600;font-size:.92rem;color:var(--soft);backdrop-filter:blur(8px)}
 .eyebrow b{background:var(--mint);color:#08130E;border-radius:999px;padding:1px 10px;font-size:.8rem}
 .eyebrow .live{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(124,200,161,0)}100%{box-shadow:0 0 0 0 rgba(124,200,161,0)}}
-h1{font-weight:800;font-size:clamp(3rem,9vw,7.6rem);line-height:.98;letter-spacing:-.03em;margin:24px 0 22px}
+h1{font-weight:800;font-size:clamp(2.5rem,min(9.5vw,12vh),7.4rem);line-height:.98;letter-spacing:-.03em;margin:24px 0 22px}
 h1 .line{display:block;overflow:hidden;padding:0 .05em .06em}
 h1 .ch{display:inline-block;transform:translateY(110%) rotate(8deg);transition:transform 1.1s var(--ease)}
 .ready h1 .ch{transform:none}
@@ -97,7 +97,7 @@ h1 .grad{background:linear-gradient(100deg,var(--mint) 0%,var(--sun) 35%,var(--e
 .float{position:absolute;z-index:4;background:rgba(22,34,29,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:10px 16px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -20px #000;white-space:nowrap;will-change:transform}
 .float small{display:block;color:var(--mute);font-weight:500;font-size:.8rem;line-height:1}
 .float .e{font-size:1.4rem}
-@media(max-width:700px){.hp{width:180px;border-radius:28px;padding:6px}.hp img{border-radius:22px}.hp.c,.hp.l,.hp.r{left:-90px}.hero-txt{margin-top:120px}.float{font-size:.85rem;padding:8px 12px}}
+@media(max-width:700px){.hp{width:180px;border-radius:28px;padding:6px}.hp img{border-radius:22px}.hp.c,.hp.l,.hp.r{left:-90px}.hero-txt{margin-top:96px}.float{font-size:.85rem;padding:8px 12px}}
 .scrollcue{position:absolute;bottom:22px;right:28px;color:var(--mute);font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;display:flex;align-items:center;gap:10px;z-index:5;writing-mode:vertical-rl}
 .scrollcue i{width:2px;height:46px;background:linear-gradient(var(--mint),transparent);animation:cue 2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -366,8 +366,8 @@ document.querySelectorAll('[data-split]').forEach(el => {
   el.innerHTML = [...el.textContent].map(c => c === ' ' ? ' ' : `<span class="ch" style="transition-delay:${(0.25 + (i++) * 0.035).toFixed(3)}s">${c}</span>`).join('');
 });
 // loader
-addEventListener('load', () => setTimeout(() => { document.getElementById('loader').classList.add('done'); document.body.classList.add('ready'); }, reduce ? 0 : 450));
-setTimeout(() => { document.getElementById('loader').classList.add('done'); document.body.classList.add('ready'); }, 2500);
+addEventListener('load', () => setTimeout(() => { document.getElementById('loader').classList.add('done'); document.body.classList.add('ready'); tReady = tReady || performance.now(); }, reduce ? 0 : 450));
+setTimeout(() => { document.getElementById('loader').classList.add('done'); document.body.classList.add('ready'); tReady = tReady || performance.now(); }, 2500);
 
 // reveal
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
@@ -410,6 +410,19 @@ const pin = document.querySelector('.hero-pin'), hero = document.getElementById(
 const hpC = document.querySelector('.hp.c'), hpL = document.querySelector('.hp.l'), hpR = document.querySelector('.hp.r'), floats = [...document.querySelectorAll('.float')];
 const nav = document.getElementById('nav'), prog = document.querySelector('.prog');
 const rows = [...document.querySelectorAll('.marq .row')];
+let L = null, tReady = 0;
+function layout() {
+  const vh = innerHeight, vw = innerWidth, small = vw < 700, sf = small ? .92 : .8;
+  const endTop = heroTxt.offsetTop + heroTxt.offsetHeight * sf - 24 + (small ? 26 : 34);
+  let H = vh - endTop - (small ? 20 : 28);
+  let w = Math.max(140, Math.min(290, H / 2.164, small ? vw * .4 : 290));
+  H = w * 2.164;
+  const spreadMax = small ? Math.max(w * .45, Math.min(w * .95, vw / 2 - 16 - w * .47)) : w * .95;
+  [hpC, hpL, hpR].forEach(p => { p.style.width = w + 'px'; p.style.left = (-w / 2) + 'px'; p.style.borderRadius = (w * .15) + 'px'; p.style.padding = (w * .033) + 'px'; p.firstElementChild.style.borderRadius = (w * .12) + 'px'; });
+  L = { vw, vh, w, H, endTop, spreadMax };
+}
+addEventListener('resize', () => L = null);
+document.fonts && document.fonts.ready.then(() => L = null);
 let lastY = scrollY, vel = 0, mOff = 0, mx = 0, my = 0, smx = 0, smy = 0;
 
 function frame() {
@@ -423,25 +436,31 @@ function frame() {
   smx = lerp(smx, mx, .08); smy = lerp(smy, my, .08);
 
   // hero
-  const hp = reduce ? 0 : clamp(y / (hero.offsetHeight - vh));
+  const hp = reduce ? 1 : (tReady ? clamp((performance.now() - tReady - 250) / 1700) : 0);
   const e = 1 - Math.pow(1 - hp, 3);
-  heroTxt.style.transform = `translateY(${-e * 30}px) scale(${1 - e * (small ? .08 : .18)})`;
-  const tb = heroTxt.getBoundingClientRect().bottom - pin.getBoundingClientRect().top;
-  const H = hpC.offsetHeight;
-  const startTop = vh - (small ? 150 : 170), endTop = tb + (small ? 28 : 40);
-  const top = lerp(startTop, endTop, e);
+  const sf = small ? .92 : .8;
+  heroTxt.style.transform = `translateY(${-e * 24}px) scale(${1 - e * (1 - sf)})`;
+  if (!L || L.vw !== innerWidth || Math.abs(L.vh - vh) > 140) layout();
+  const { w, H, endTop, spreadMax } = L;
+  const top = lerp(Math.max(endTop + 40, vh - Math.min(H * .45, 240)), endTop, e);
   const up = top + H - vh;
-  const spread = (small ? 105 : 250) * clamp(e * 1.3);
+  const spr = spreadMax * clamp(e * 1.3);
   const tilt = fine ? smx * 8 : 0, tiltY = fine ? smy * 6 : 0;
   hpC.style.transform = `translateY(${up}px) rotateX(${lerp(24, 0, e) - tiltY}deg) rotateY(${tilt}deg)`;
-  hpL.style.transform = `translateY(${up + 40}px) translateX(${-spread}px) rotate(${-10 * clamp(e * 1.3)}deg) rotateY(${tilt}deg) scale(.88)`;
-  hpR.style.transform = `translateY(${up + 40}px) translateX(${spread}px) rotate(${10 * clamp(e * 1.3)}deg) rotateY(${tilt}deg) scale(.88)`;
+  const sideY = up + H * .05;
+  hpL.style.transform = `translateY(${sideY}px) translateX(${-spr}px) rotate(${-9 * clamp(e * 1.3)}deg) rotateY(${tilt}deg) scale(.86)`;
+  hpR.style.transform = `translateY(${sideY}px) translateX(${spr}px) rotate(${9 * clamp(e * 1.3)}deg) rotateY(${tilt}deg) scale(.86)`;
   hpL.style.opacity = hpR.style.opacity = clamp(e * 2);
+  const edge = spreadMax + w * .43;
+  const half = innerWidth / 2 - 10;
   floats.forEach((f, i) => {
-    const k = clamp(e * 1.6 - i * .15);
-    const fx = small ? +f.dataset.mx : +f.dataset.x, fy = top - vh + (small ? +f.dataset.my : +f.dataset.y);
+    const k = clamp(e * 1.6 - i * .15), fw = f.offsetWidth;
+    let fx = i === 0 ? -edge - fw + w * .3 : edge - w * .3;
+    if (i === 2) fx += 16;
+    fx = Math.max(-half, Math.min(half - fw, fx));
+    const fy = top - vh + H * (small ? [0.62, 0.02, 0][i] : [0.22, 0.04, 0.56][i]);
     f.style.transform = `translate(${fx + smx * (12 + i * 8)}px, ${fy + (1 - k) * 120 + smy * (10 + i * 6)}px) scale(${lerp(.6, 1, k)})`;
-    f.style.opacity = k;
+    f.style.opacity = (small && i === 2) ? 0 : k;
   });
 
   // statement
