@@ -62,8 +62,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .btn-sm{padding:10px 20px;font-size:.95rem}
 
 /* hero */
-.hero{position:relative;height:180vh}
-.hero-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.hero{position:relative;height:100vh;min-height:640px}
+.hero-pin{position:relative;height:100%;overflow:hidden;display:grid;place-items:center}
 .aurora{position:absolute;inset:-20%;filter:blur(90px);opacity:.6;pointer-events:none}
 .aurora i{position:absolute;border-radius:50%;animation:drift 20s ease-in-out infinite}
 .aurora i:nth-child(1){width:46vw;height:46vw;left:5%;top:5%;background:#1F6B47}
@@ -72,7 +72,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(7%,-9%) scale(1.12)}66%{transform:translate(-6%,7%) scale(.94)}}
 #stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .gridbg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 20%,transparent 75%);opacity:.5;pointer-events:none}
-.hero-txt{position:relative;text-align:center;z-index:3;will-change:transform,opacity;margin-top:-18vh}
+.hero-txt{position:relative;text-align:center;z-index:3;will-change:transform,opacity}
 .eyebrow{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 16px 6px 6px;font-weight:600;font-size:.92rem;color:var(--soft);backdrop-filter:blur(8px)}
 .eyebrow b{background:var(--mint);color:#08130E;border-radius:999px;padding:1px 10px;font-size:.8rem}
 .eyebrow .live{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:ping 2s infinite}
@@ -97,7 +97,7 @@ h1 .grad{background:linear-gradient(100deg,var(--mint) 0%,var(--sun) 35%,var(--e
 .float{position:absolute;z-index:4;background:rgba(22,34,29,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:10px 16px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -20px #000;white-space:nowrap;will-change:transform}
 .float small{display:block;color:var(--mute);font-weight:500;font-size:.8rem;line-height:1}
 .float .e{font-size:1.4rem}
-@media(max-width:700px){.hp{width:180px;border-radius:28px;padding:6px}.hp img{border-radius:22px}.hp.c,.hp.l,.hp.r{left:-90px}.hero-txt{margin-top:-26vh}.float{font-size:.85rem;padding:8px 12px}}
+@media(max-width:700px){.hp{width:180px;border-radius:28px;padding:6px}.hp img{border-radius:22px}.hp.c,.hp.l,.hp.r{left:-90px}.float{font-size:.85rem;padding:8px 12px}}
 .scrollcue{position:absolute;bottom:22px;right:28px;color:var(--mute);font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;display:flex;align-items:center;gap:10px;z-index:5;writing-mode:vertical-rl}
 .scrollcue i{width:2px;height:46px;background:linear-gradient(var(--mint),transparent);animation:cue 2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -247,14 +247,6 @@ footer a{color:var(--soft);text-decoration:none;margin-left:22px}footer a:hover{
         <a class="btn btn-line mag" href="#story"><span>See how it works</span></a>
       </div>
     </div>
-    <div class="hero-phones" id="phones">
-      <div class="hp l"><img src="assets/img/s-video.webp" alt=""></div>
-      <div class="hp r"><img src="assets/img/s-duel.webp" alt=""></div>
-      <div class="hp c"><img src="assets/img/s-home.webp" alt="Ooran home screen"></div>
-      <div class="float f1" data-x="-500" data-y="-400" data-mx="-185" data-my="-330"><span class="e">🔥</span><span>12-day streak<small>Keep it going</small></span></div>
-      <div class="float f2" data-x="330" data-y="-520" data-mx="35" data-my="-430"><span class="e">✨</span><span>+15 XP<small>Concept done</small></span></div>
-      <div class="float f3" data-x="360" data-y="-230" data-mx="45" data-my="-150"><span class="e">🏆</span><span>1st place<small>Weekly league</small></span></div>
-    </div>
     <div class="scrollcue">Scroll<i></i></div>
   </div>
 </header>
@@ -263,13 +255,6 @@ footer a{color:var(--soft);text-decoration:none;margin-left:22px}footer a:hover{
   <div class="k">WHY OORAN</div>
   <p>Textbooks are long. Lectures are boring. Ooran turns <span class="hl">anything you want to know</span> into short videos, quick checks and games you'll actually look forward to.</p>
 </section>
-
-<div class="wrap"><div class="stats">
-  <div class="stat rv"><b data-count="5" data-pre="3–">0</b><span>short videos per course</span></div>
-  <div class="stat rv"><b data-count="7">0</b><span>games to duel your friends</span></div>
-  <div class="stat rv"><b data-count="3">0</b><span>free new courses every day</span></div>
-  <div class="stat rv"><b data-count="0" data-static>0</b><span>ads. Ever.</span></div>
-</div></div>
 
 <section class="story wrap" id="story">
   <div class="story-head rv"><div class="kicker">How it works</div><h2 class="h2"><span class="mask"><span>Four steps to actually</span></span><span class="mask"><span>remembering it.</span></span></h2></div>
@@ -395,7 +380,7 @@ const cio = new IntersectionObserver(es => es.forEach(e => {
   const step = t => { const p = clamp((t - t0) / 1400); b.textContent = pre + Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }), { threshold: .6 });
-document.querySelectorAll('.stat').forEach(s => cio.observe(s));
+
 
 // statement words
 const sp = document.querySelector('.statement p');
@@ -419,7 +404,6 @@ function setStep(i) {
 
 // hero scroll scene
 const hero = document.getElementById('hero'), heroTxt = document.getElementById('heroTxt');
-const hpC = document.querySelector('.hp.c'), hpL = document.querySelector('.hp.l'), hpR = document.querySelector('.hp.r'), floats = [...document.querySelectorAll('.float')];
 const nav = document.getElementById('nav'), prog = document.querySelector('.prog');
 const rows = [...document.querySelectorAll('.marq .row')];
 let lastY = scrollY, vel = 0, mOff = 0, mx = 0, my = 0, smx = 0, smy = 0;
@@ -437,22 +421,8 @@ function frame() {
   // hero
   const hp = reduce ? 0 : clamp(y / (hero.offsetHeight - vh));
   const e = 1 - Math.pow(1 - hp, 3);
-  heroTxt.style.transform = `translateY(${-e * 160}px) scale(${1 - e * .12})`;
-  heroTxt.style.opacity = 1 - clamp(hp * 1.8);
-  const base = small ? 140 : vh * .34;
-  const up = lerp(base, -(small ? 70 : 90), e) ;
-  const spread = (small ? 105 : 250) * clamp(e * 1.3);
-  const tilt = fine ? smx * 8 : 0, tiltY = fine ? smy * 6 : 0;
-  hpC.style.transform = `translateY(${up}px) rotateX(${lerp(28, 0, e) - tiltY}deg) rotateY(${tilt}deg) scale(${lerp(.92, 1.02, e)})`;
-  hpL.style.transform = `translateY(${up + 40}px) translateX(${-spread}px) rotate(${-10 * clamp(e * 1.3)}deg) rotateY(${tilt}deg) scale(.88)`;
-  hpR.style.transform = `translateY(${up + 40}px) translateX(${spread}px) rotate(${10 * clamp(e * 1.3)}deg) rotateY(${tilt}deg) scale(.88)`;
-  hpL.style.opacity = hpR.style.opacity = clamp(e * 2);
-  floats.forEach((f, i) => {
-    const k = clamp(e * 1.6 - i * .15);
-    f.style.transform = `translate(${(small ? +f.dataset.mx : +f.dataset.x) + smx * (12 + i * 8)}px, ${lerp(200, small ? +f.dataset.my : +f.dataset.y, k) + smy * (10 + i * 6)}px) scale(${lerp(.6, 1, k)})`;
-    f.style.opacity = k;
-  });
-
+  heroTxt.style.transform = `translateY(${e * 120}px) scale(${1 - e * .06})`;
+  heroTxt.style.opacity = 1 - clamp(hp * 1.2);
   // statement
   const r = sp.getBoundingClientRect();
   const t = reduce ? 1 : clamp((vh * .85 - r.top) / (r.height + vh * .35));
