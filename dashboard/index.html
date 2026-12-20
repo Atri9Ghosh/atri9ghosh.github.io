@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ooran usage</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A private usage dashboard for a learning app, open only to invited emails. It shows daily and weekly active users, signups, day 1 and day 7 retention, which features people use, courses by level, games played and a per-user activity table, read live from the app's database. Styled like a Swiss timetable in black, white and red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--bar:light-dark(#0e0e0e,#f2f2f2);--soft:light-dark(#f4f4f4,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+main{max-width:1240px;margin:0 auto;padding:0 20px 64px}
+header{border-top:10px solid var(--ink);padding:22px 0 16px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-weight:800;font-stretch:112%;letter-spacing:-.01em;max-width:18ch}
+h2{font-size:22px;line-height:1.15;margin:0 0 4px;font-weight:800;font-stretch:112%}
+.sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.chip{font:600 14px Archivo,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+button:focus-visible,.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button.primary{background:var(--red);border-color:var(--red);color:#fff}
+.status{font-size:13px;color:var(--mute);width:100%}
+.status.err{color:var(--red);font-weight:600}
+section{border-top:3px solid var(--ink);padding:22px 0 8px;margin-top:28px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:3px solid var(--ink);margin-top:8px}
+.kpi{padding:16px 16px 18px 0;border-bottom:1px solid var(--line)}
+.kpi b{display:block;font-size:clamp(40px,6vw,64px);line-height:1;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-weight:600;margin-top:6px}
+.kpi small{display:block;color:var(--mute);font-size:13px}
+.kpi.hot b{color:var(--red)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
+.chart{position:relative;height:220px;display:flex;align-items:flex-end;gap:2px;border-bottom:2px solid var(--ink);margin-top:14px}
+.col{flex:1;height:100%;display:flex;align-items:flex-end;position:relative;cursor:default}
+.col i{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0;min-height:0}
+.col.today i{background:var(--red)}
+.col:hover i,.col:focus i{opacity:.7}
+.col em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;margin-bottom:2px;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:2}
+.rows{margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row .track{height:14px;background:var(--soft)}
+.row .fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.row .fill.red{background:var(--red)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.row .v small{font-weight:400;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top;font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:right}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border:1px solid var(--ink)}
+.tag.red{border-color:var(--red);color:var(--red)}
+.mute{color:var(--mute)}
+.pend{color:var(--mute);font-style:italic}
+.feed{list-style:none;padding:0;margin:12px 0 0;columns:2 340px;column-gap:48px}
+.feed li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px}
+.feed time{color:var(--mute);font-variant-numeric:tabular-nums}
+.tbtn{min-height:32px;padding:0 8px;font-size:12px;border-width:1px}
+.note{font-size:13px;color:var(--mute);margin-top:10px;max-width:75ch}
+.empty{padding:40px 0;font-size:18px}
+.gate{border-top:3px solid var(--ink);padding:28px 0 40px;max-width:560px}
+input{font:16px Archivo,sans-serif;min-height:44px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);flex:1 1 220px;border-radius:0}
+input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#who button{min-height:32px;font-size:13px;margin-left:8px;border-width:1px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.8em}}
+@media(prefers-reduced-motion:no-preference){.col i,.row .fill{transition:height .3s,width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1 id="headline">Ooran usage</h1>
+    <p class="sub" id="subline">Live from the Ooran database. Times are India time.</p>
+  </div>
+  <div class="ctl" role="group" aria-label="Filters">
+    <button class="chip" id="f-all" aria-pressed="false">Everyone</button>
+    <button class="chip" id="f-launch" aria-pressed="true">Since tester launch</button>
+    <button class="chip" id="f-team" aria-pressed="false">Include team</button>
+    <button class="chip" id="f-names" aria-pressed="false">Show names</button>
+    <button class="primary" id="refresh">Refresh</button>
+    <div class="status" id="status" role="status">Checking sign-in…</div>
+  </div>
+</header>
+
+<div id="gate" class="gate" hidden>
+  <h2 id="gate-title">Sign in to see the numbers</h2>
+  <p class="sub" id="gate-text">This dashboard is open only to invited people. Sign in with the email you were invited with.</p>
+  <div class="ctl" style="margin-top:14px">
+    <button class="primary" id="g-google">Continue with Google</button>
+  </div>
+  <form id="g-form" class="ctl" style="margin-top:12px">
+    <label for="g-email" class="sr">Email</label>
+    <input id="g-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <button type="submit" id="g-send">Email me a sign-in link</button>
+  </form>
+  <p class="note" id="g-msg" role="status"></p>
+  <button id="g-out" hidden>Sign out</button>
+</div>
+<div id="dash">
+<div class="kpis" id="kpis"></div>
+
+<section>
+  <div class="two">
+    <div>
+      <h2 id="ch-title">Active users per day</h2>
+      <div class="ctl" role="group" aria-label="Chart metric" id="metrics"></div>
+      <div class="chart" id="chart" aria-label="Daily chart"></div>
+      <div class="axis" id="axis"></div>
+      <p class="note">A user counts as active on a day when they open the app or do anything in it (course, video, question, game, duel, test). Last 30 days; today in red.</p>
+    </div>
+    <div>
+      <h2>Do people come back?</h2>
+      <p class="sub">Grouped by the day people joined. Day 1 means they came back the next day, day 7 a week later.</p>
+      <div class="scroll"><table id="cohorts"><thead><tr><th>Joined</th><th class="n">People</th><th class="n">Day 1</th><th class="n">Day 7</th><th class="n">Any later day</th></tr></thead><tbody></tbody></table></div>
+      <p class="note" id="ret-note"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="two">
+    <div>
+      <h2>What people use</h2>
+      <p class="sub">Share of users who did each thing at least once, and how many times in total.</p>
+      <div class="rows" id="features"></div>
+    </div>
+    <div>
+      <h2>Courses and games</h2>
+      <p class="sub">Courses by level and by what they were made from; games by type.</p>
+      <div class="rows" id="levels"></div>
+      <div class="rows" id="sources"></div>
+      <div class="rows" id="games"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Every user</h2>
+  <p class="sub">Most recently active first. Team accounts are left out unless Include team is on.</p>
+  <div class="scroll"><table class="stack" id="users"><thead><tr><th>User</th><th>Sign-in</th><th>Joined</th><th>Last active</th><th class="n">Days active</th><th class="n">Courses</th><th class="n">Videos</th><th class="n">Questions</th><th class="n">Lessons</th><th class="n">Games</th><th class="n">Duels</th><th class="n">XP</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+  <h2>Latest activity</h2>
+  <ul class="feed" id="feed"></ul>
+</section>
+<p class="note" id="who"></p>
+</div>
+</main>
+<div class="tip" id="tip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+{
+const SUPABASE_URL = "https://dvpkbncwchcpxqxlvjkk.supabase.co";
+// Public "anon" key: safe in a web page. It can only call what the database allows the signed-in user.
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR2cGtibmN3Y2hjcHhxeGx2amtrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDUxMjcsImV4cCI6MjExMTg4MTEyN30.IJfL8TlHq_2BqlpneMHEV1wq3-px-eQrsKTynAA4aRQ";
+const LAUNCH = "2026-12-19";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number(n || 0).toLocaleString("en-IN");
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "–";
+
+const store = {get(k, d){try{const v = localStorage.getItem("ooran-dash-" + k); return v === null ? d : JSON.parse(v)}catch{return d}}, set(k, v){try{localStorage.setItem("ooran-dash-" + k, JSON.stringify(v))}catch{}}};
+const st = {from: store.get("from", LAUNCH), team: store.get("team", false), names: store.get("names", false), metric: store.get("metric", "active"), data: null};
+
+let sb = null, busy = false, session = null;
+
+const METRICS = [["active","Active users"],["signups","Signups"],["courses","Courses"],["videos","Videos finished"],["games","Games & duels"],["questions","Questions"]];
+
+function setStatus(t, err){const s = $("status"); s.textContent = t; s.className = "status" + (err ? " err" : "")}
+
+const here = () => location.origin + location.pathname;
+
+function showGate(title, text){
+  $("gate").hidden = false; $("dash").hidden = true;
+  $("gate-title").textContent = title; $("gate-text").textContent = text;
+  const signedIn = !!session;
+  $("g-out").hidden = !signedIn;
+  $("g-google").hidden = signedIn; $("g-form").hidden = signedIn;
+  for (const id of ["f-all","f-launch","f-team","f-names","refresh"]) $(id).hidden = true;
+}
+function showDash(){
+  $("gate").hidden = true; $("dash").hidden = false;
+  for (const id of ["f-all","f-launch","f-team","f-names","refresh"]) $(id).hidden = false;
+  const em = session?.user?.email || "";
+  $("who").innerHTML = `Signed in as ${esc(em)} <button id="out2">Sign out</button>`;
+}
+
+async function load(force){
+  if (!sb || busy || !session) return;
+  busy = true; $("refresh").disabled = true;
+  setStatus("Loading…");
+  try {
+    const {data, error} = await sb.rpc("dashboard_report", {p_from: st.from || null, p_include_team: !!st.team});
+    if (error) throw error;
+    if (!data) throw new Error("The report came back empty.");
+    st.data = data;
+    showDash();
+    render();
+    const at = new Date(st.data.generated_at);
+    setStatus("Updated " + at.toLocaleTimeString("en-IN", {hour: "numeric", minute: "2-digit"}) + ". Refreshes every 5 minutes while open.");
+  } catch (e) {
+    if (e?.code === "42501" || /not_allowed/.test(e?.message || "")) {
+      st.data = null;
+      showGate("This email isn't on the list", `You're signed in as ${session?.user?.email || "a guest"}, which hasn't been invited to this dashboard. Ask the Ooran team to add it, or sign out and use the invited email.`);
+      setStatus("");
+    } else if (/JWT|expired|401/i.test(e?.message || "")) {
+      await sb.auth.signOut(); session = null;
+      showGate("Sign in to see the numbers", "Your sign-in ran out. Please sign in again.");
+      setStatus("");
+    } else setStatus("Couldn't load: " + (e?.message || e), true);
+  } finally { busy = false; $("refresh").disabled = false; }
+}
+
+function userLabel(u){
+  if (!u) return "Someone";
+  if (u.guest) return "Guest " + String(u.id).slice(0, 4);
+  const n = u.name || "User";
+  return st.names ? n : n.slice(0, 2) + "•••";
+}
+
+function dayLabel(d){ const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("en-IN", {day: "numeric", month: "short"}); }
+function ago(ts){
+  if (!ts) return "–";
+  const s = (Date.now() - new Date(ts)) / 1000;
+  if (s < 60) return "just now"; if (s < 3600) return Math.round(s / 60) + " min ago";
+  if (s < 86400) return Math.round(s / 3600) + " h ago"; return Math.round(s / 86400) + " d ago";
+}
+
+function render(){
+  const d = st.data;
+  for (const [id, on] of [["f-all", !st.from], ["f-launch", !!st.from], ["f-team", st.team], ["f-names", st.names]]) $(id).setAttribute("aria-pressed", on);
+  if (!d){
+    $("headline").textContent = "Ooran usage";
+    $("kpis").innerHTML = `<div class="empty">The numbers load from your Supabase connector.</div>`;
+    for (const id of ["features","levels","sources","games","feed","chart","axis"]) $(id).innerHTML = "";
+    for (const id of ["cohorts","users"]) $(id).tBodies[0].innerHTML = "";
+    return;
+  }
+  const t = d.totals;
+  $("headline").textContent = `${fmt(t.dau)} ${t.dau === 1 ? "person" : "people"} used Ooran today`;
+  $("subline").textContent = (st.from ? `Counting people who joined from ${dayLabel(st.from)} (tester launch).` : "Counting everyone since the first install.") +
+    (t.team_hidden ? ` ${t.team_hidden} team account${t.team_hidden > 1 ? "s" : ""} left out.` : "") + " Times are India time.";
+
+  const kp = [
+    ["Active today", t.dau, `of ${fmt(t.users)} users`, true],
+    ["Active this week", t.wau, `${fmt(t.mau)} in 30 days`],
+    ["Users", t.users, `${fmt(t.accounts)} signed in · ${fmt(t.guests)} guests`],
+    ["New today", t.new_today, `${fmt(t.new_7d)} this week`],
+    ["Courses made", t.courses, ""],
+    ["Videos finished", t.videos, ""],
+    ["Games played", t.games + t.duels, `${fmt(t.duels)} duels`],
+    ["Questions answered", t.questions, `AI cost so far $${Number(t.ai_cost_usd).toFixed(2)}`],
+  ];
+  $("kpis").innerHTML = kp.map(([l, v, s, hot]) => `<div class="kpi${hot ? " hot" : ""}"><b>${fmt(v)}</b><span>${esc(l)}</span><small>${esc(s)}</small></div>`).join("");
+
+  // chart
+  $("metrics").innerHTML = METRICS.map(([k, l]) => `<button class="chip" data-m="${k}" aria-pressed="${st.metric === k}">${esc(l)}</button>`).join("");
+  const lab = (METRICS.find(m => m[0] === st.metric) || METRICS[0])[1];
+  $("ch-title").textContent = lab + " per day";
+  const days = d.daily || [];
+  const max = Math.max(1, ...days.map(x => x[st.metric] || 0));
+  $("chart").innerHTML = days.map((x, i) => {
+    const v = x[st.metric] || 0, h = 100 * v / max;
+    const last = i === days.length - 1;
+    return `<div class="col${last ? " today" : ""}" tabindex="0" data-tip="${esc(dayLabel(x.d) + ": " + fmt(v) + " " + lab.toLowerCase())}"><i style="height:${h}%"></i>${last && v ? `<em>${fmt(v)}</em>` : ""}</div>`;
+  }).join("");
+  $("axis").innerHTML = days.length ? `<span>${esc(dayLabel(days[0].d))}</span><span>${esc(dayLabel(days[Math.floor(days.length / 2)].d))}</span><span>Today</span>` : "";
+
+  // cohorts
+  const cell = (n, of, ready) => ready ? `${fmt(n)} <span class="mute">(${pct(n, of)})</span>` : `<span class="pend">not yet</span>`;
+  $("cohorts").tBodies[0].innerHTML = (d.cohorts || []).map(c =>
+    `<tr><td>${esc(dayLabel(c.d))}</td><td class="n">${fmt(c.users)}</td><td class="n">${cell(c.d1, c.users, c.d1_ready)}</td><td class="n">${cell(c.d7, c.users, c.d7_ready)}</td><td class="n">${cell(c.returned, c.users, c.d1_ready)}</td></tr>`).join("") ||
+    `<tr><td colspan="5" class="mute">No one yet.</td></tr>`;
+  const ready1 = (d.cohorts || []).filter(c => c.d1_ready), ready7 = (d.cohorts || []).filter(c => c.d7_ready);
+  const sum = (a, k) => a.reduce((s, c) => s + c[k], 0);
+  $("ret-note").textContent = (ready1.length ? `Day 1 retention overall: ${pct(sum(ready1, "d1"), sum(ready1, "users"))}. ` : "Day 1 numbers appear tomorrow. ") +
+    (ready7.length ? `Day 7: ${pct(sum(ready7, "d7"), sum(ready7, "users"))}.` : "Day 7 numbers appear a week after people join.");
+
+  // feature rows
+  const bars = (items, total, red) => items.map(([l, v, extra]) => `<div class="row"><span>${esc(l)}</span><div class="track"><div class="fill${red ? " red" : ""}" style="width:${total ? 100 * v / total : 0}%"></div></div><span class="v">${esc(extra ?? fmt(v))}</span></div>`).join("");
+  $("features").innerHTML = bars((d.features || []).map(f => [f.label, f.users, `${pct(f.users, t.users)} `]), t.users, true) +
+    `<p class="note">${(d.features || []).map(f => `${esc(f.label)}: ${fmt(f.users)} people, ${fmt(f.events)} times`).join(" · ")}</p>`;
+  const lv = d.courses_by_level || [], lvMax = Math.max(1, ...lv.map(x => x.n));
+  const nice = s => ({easy: "Beginner (easy)", medium: "Intermediate (medium)", hard: "Advanced (hard)", topic: "Typed a topic", text: "Pasted text", pdf: "Uploaded a PDF", image: "Uploaded a photo"}[s] || s);
+  $("levels").innerHTML = lv.length ? bars(lv.map(x => [nice(x.level), x.n]), lvMax) : `<p class="mute">No courses yet.</p>`;
+  const so = d.courses_by_source || [], soMax = Math.max(1, ...so.map(x => x.n));
+  $("sources").innerHTML = bars(so.map(x => [nice(x.source), x.n]), soMax);
+  const gm = d.games_by_type || [], gmMax = Math.max(1, ...gm.map(x => x.n));
+  $("games").innerHTML = gm.length ? bars(gm.map(x => [x.game, x.n]), gmMax) : `<p class="mute">No games yet.</p>`;
+
+  // users
+  const byId = Object.fromEntries((d.users || []).map(u => [u.id, u]));
+  $("users").tBodies[0].innerHTML = (d.users || []).map(u => `<tr>
+    <td><b>${esc(userLabel(u))}</b>${u.team ? ` <span class="tag red">team</span>` : ""}${u.onboarded ? "" : ` <span class="tag">no onboarding</span>`}</td>
+    <td>${esc(u.method)}</td><td>${esc(dayLabel(u.joined))}</td><td>${esc(ago(u.last_at || u.created_at))}</td>
+    <td class="n">${fmt(u.active_days)}</td><td class="n">${fmt(u.courses)}</td><td class="n">${fmt(u.videos)}</td><td class="n">${fmt(u.questions)}</td><td class="n">${fmt(u.lessons)}</td><td class="n">${fmt(u.games)}</td><td class="n">${fmt(u.duels)}</td><td class="n">${fmt(u.xp)}</td></tr>`).join("") ||
+    `<tr><td colspan="12" class="mute">No users in this view.</td></tr>`;
+
+  // feed
+  const verb = {course: "made a course", question: "answered a question", lesson: "finished a lesson", video: "finished a video", video_started: "started a video", video_interaction: "tapped inside a video", practice: "practised", game: "played", duel: "played a duel", chapter_test: "took a chapter test", test: "took a test", doubt: "asked a doubt", crack: "cracked a question paper", feedback: "sent feedback"};
+  $("feed").innerHTML = (d.recent || []).slice(0, 60).map(r => {
+    const tm = new Date(r.at);
+    const when = tm.toDateString() === new Date().toDateString() ? tm.toLocaleTimeString("en-IN", {hour: "numeric", minute: "2-digit"}) : tm.toLocaleDateString("en-IN", {day: "numeric", month: "short"});
+    const det = r.kind === "course" || r.kind === "game" || r.kind === "duel" ? (r.detail ? ` · ${r.detail}` : "") : "";
+    return `<li><time>${esc(when)}</time><span><b>${esc(userLabel(byId[r.user_id]))}</b> ${esc(verb[r.kind] || r.kind)}${esc(det)}</span></li>`;
+  }).join("") || `<li class="mute">Nothing yet.</li>`;
+}
+
+// events
+$("f-all").onclick = () => { st.from = null; store.set("from", null); load(); };
+$("f-launch").onclick = () => { st.from = LAUNCH; store.set("from", LAUNCH); load(); };
+$("f-team").onclick = () => { st.team = !st.team; store.set("team", st.team); load(); };
+$("f-names").onclick = () => { st.names = !st.names; store.set("names", st.names); render(); };
+$("refresh").onclick = () => load(true);
+$("metrics").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; st.metric = b.dataset.m; store.set("metric", st.metric); render(); });
+const tip = $("tip");
+const showTip = e => { const c = e.target.closest(".col"); if (!c) { tip.style.display = "none"; return; } const r = c.getBoundingClientRect(); tip.textContent = c.dataset.tip; tip.style.display = "block"; tip.style.left = (r.left + r.width / 2 + scrollX) + "px"; tip.style.top = (r.top + scrollY + r.height - c.firstElementChild.offsetHeight) + "px"; };
+$("chart").addEventListener("pointerover", showTip);
+$("chart").addEventListener("focusin", showTip);
+$("chart").addEventListener("pointerleave", () => tip.style.display = "none");
+$("chart").addEventListener("focusout", () => tip.style.display = "none");
+addEventListener("claude:export", e => e.detail.setRows("#users", (st.data?.users || []).map(u => ({User: userLabel(u), "Sign-in": u.method, Joined: u.joined, "Last active": u.last_at || "", "Days active": u.active_days, Courses: u.courses, Videos: u.videos, Questions: u.questions, Games: u.games, Duels: u.duels, XP: u.xp}))));
+
+$("g-google").onclick = async () => {
+  $("g-msg").textContent = "Opening Google…";
+  const {error} = await sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: here()}});
+  if (error) $("g-msg").textContent = "Couldn't start Google sign-in: " + error.message;
+};
+$("g-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("g-email").value.trim().toLowerCase();
+  if (!email) return;
+  $("g-send").disabled = true; $("g-msg").textContent = "Sending…";
+  const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: here(), shouldCreateUser: true}});
+  $("g-send").disabled = false;
+  $("g-msg").textContent = error ? "Couldn't send: " + error.message : `Check ${email} for a sign-in link and open it on this device.`;
+});
+const signOut = async () => { await sb.auth.signOut(); session = null; st.data = null; showGate("Sign in to see the numbers", "This dashboard is open only to invited people. Sign in with the email you were invited with."); setStatus(""); };
+$("g-out").onclick = signOut;
+document.addEventListener("click", e => { if (e.target.id === "out2") signOut(); });
+
+setInterval(() => { if (document.visibilityState === "visible") load(true); }, 300000);
+(async () => {
+  if (!window.supabase?.createClient) { setStatus("Couldn't load the sign-in library. Check your connection and reload.", true); return; }
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "ooran-dashboard-auth"}});
+  const qs = new URLSearchParams(location.hash.slice(1) + "&" + location.search.slice(1));
+  const err = qs.get("error_description");
+  const {data} = await sb.auth.getSession();
+  session = data.session;
+  if (location.hash.includes("access_token") || location.search.includes("code=")) history.replaceState(null, "", here());
+  sb.auth.onAuthStateChange((_ev, s2) => { const was = !!session; session = s2; if (s2 && !was) load(); });
+  if (!session) { showGate("Sign in to see the numbers", "This dashboard is open only to invited people. Sign in with the email you were invited with."); setStatus(""); if (err) $("g-msg").textContent = err.replace(/\+/g, " "); return; }
+  load();
+})();
+}
+</script>
+</body>
+</html>
